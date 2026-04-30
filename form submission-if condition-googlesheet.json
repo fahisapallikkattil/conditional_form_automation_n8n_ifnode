@@ -1,0 +1,322 @@
+{
+  "name": "form submission-if condition-googlesheet",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Contact Us",
+        "formDescription": "Submit your query and we'll route it to the right team",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Category",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Support"
+                  },
+                  {
+                    "option": "Sales"
+                  },
+                  {
+                    "option": "General"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Message",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -304,
+        -48
+      ],
+      "id": "047ce597-26b6-4785-81be-089a0af9876b",
+      "name": "On form submission",
+      "webhookId": "f72d9346-3eb4-40ea-a4e5-b2d78b77d592"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b108b409-7b29-417d-b257-ce746b03d097",
+              "leftValue": "={{ $json['Category'] }}",
+              "rightValue": "Support",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "26838948-9a69-490c-864e-4d8d08714a9b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "133vnPBwqwFAwGEZLwSIu4kGdGQ4k6eKJNQu8o0ydJf0",
+          "mode": "list",
+          "cachedResultName": "if node",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/133vnPBwqwFAwGEZLwSIu4kGdGQ4k6eKJNQu8o0ydJf0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Support Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/133vnPBwqwFAwGEZLwSIu4kGdGQ4k6eKJNQu8o0ydJf0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Category": "={{ $json.Category }}",
+            "Message": "={{ $json.Message }}",
+            "Submitted At": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        -80
+      ],
+      "id": "b4e2ca09-7fca-4887-9643-70b79d23295c",
+      "name": "Add to Support Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8rTieaRrfdqg0Pm3",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "133vnPBwqwFAwGEZLwSIu4kGdGQ4k6eKJNQu8o0ydJf0",
+          "mode": "list",
+          "cachedResultName": "if node",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/133vnPBwqwFAwGEZLwSIu4kGdGQ4k6eKJNQu8o0ydJf0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2088836632,
+          "mode": "list",
+          "cachedResultName": "General Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/133vnPBwqwFAwGEZLwSIu4kGdGQ4k6eKJNQu8o0ydJf0/edit#gid=2088836632"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Category": "={{ $json.Category }}",
+            "Message": "={{ $json.Message }}",
+            "Submitted At": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        144
+      ],
+      "id": "dc4f8f5b-d367-4d9c-9bdc-df1014f6c27c",
+      "name": "Add to General Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8rTieaRrfdqg0Pm3",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Add to Support Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add to General Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1ef0e79e-0361-47d3-bebd-63ba75d2b6ff",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1d4addf5a57083789c2b527ce9becac5d738905ee283b4581ed9df4813a165dc"
+  },
+  "id": "G5cTCWFOolKicpi3",
+  "tags": []
+}
